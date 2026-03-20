@@ -19,5 +19,3 @@ export const getMessageInfo = (status: number | string): string => {
 
   return `Connection error ${status}`;
 };
-
-alert('Hello, world!');

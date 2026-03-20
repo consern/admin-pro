@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "lint:lint-staged": "lint-staged",
+    "lint:lint-staged": "lint-staged --no-stash",
     "prepare": "husky install",
     "dev": "vite --mode development",
     "build": "vite build --mode production",
@@ -50,7 +50,6 @@
     "prettier": "^3.8.1",
     "stylelint": "^17.4.0",
     "stylelint-config-html": "^1.1.0",
-    "stylelint-config-prettier": "^9.0.5",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-config-standard-vue": "^1.0.0",
     "stylelint-less": "^4.0.0",
@@ -66,7 +65,11 @@
     "vue-tsc": "^3.2.5"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
+    "*.{js,cjs,mjs,ts}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "{src,mock,build}/**/*.{js,jsx,ts,tsx}": [
       "eslint --fix",
       "prettier --write"
     ],
@@ -76,12 +79,12 @@
     "package.json": [
       "prettier --write"
     ],
-    "*.vue": [
+    "src/**/*.vue": [
       "eslint --fix",
       "prettier --write",
       "stylelint --fix"
     ],
-    "*.{scss,less,styl,html}": [
+    "src/**/*.{scss,less,styl,html}": [
       "stylelint --fix",
       "prettier --write"
     ],

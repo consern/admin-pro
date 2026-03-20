@@ -43,7 +43,7 @@ export const useUserStoreHook = defineStore('userInfo', {
   persist: {
     key: 'userInfo',
     storage: localStorage,
-    pick: ['accessToken']
+    pick: ['accessToken', 'username', 'roles']
   }
 });
 
